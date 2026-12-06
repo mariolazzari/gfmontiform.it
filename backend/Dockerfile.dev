@@ -1,5 +1,10 @@
 FROM golang:latest
-RUN go install github.com/air-verse/air@latest
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* \
+    && go install github.com/air-verse/air@latest
+
 WORKDIR /app/backend
-# The command is overridden in docker-compose.dev.yml
+
 CMD ["air", "-c", ".air.toml"]
